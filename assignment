@@ -1,0 +1,36 @@
+class Clothes:
+    def __init__(self, type, color, size):
+        self.type = type
+        self.color = color
+        self.size = size
+
+    def __str__(self):
+        return f"{self.color} {self.size} {self.type}"
+
+    def describe(self):
+        return f"This is a {self.color} {self.type} in size {self.size}."
+
+    def wash(self):
+        return f"The {self.type} is being washed."
+
+class Shirt(Clothes):
+    def __init__(self, type, color, size, sleeve_length):
+        super().__init__(type, color, size)  # Call the parent's constructor
+        self.sleeve_length = sleeve_length
+
+    def describe(self):
+        return f"This is a {self.sleeve_length} {self.color} {self.type} in size {self.size}."
+
+    def iron(self):
+        return f"The {self.sleeve_length} {self.type} is being ironed."
+# Create instances of the classes
+my_pants = Clothes("Pants", "blue", "32x32")
+my_tshirt = Shirt("T-shirt", "red", "M", "short-sleeved")
+
+# Call methods on the objects
+print(my_pants.describe())
+print(my_pants.wash())
+print("-" * 20)
+print(my_tshirt.describe())
+print(my_tshirt.wash())
+print(my_tshirt.iron())
